@@ -40,6 +40,10 @@ public class GameSession {
         return new GameSession(answer, maxAttempts);
     }
 
+    public boolean isFinished() {
+        return status != Status.IN_PROGRESS;
+    }
+
     public String getAnswer() {
         return answer;
     }
