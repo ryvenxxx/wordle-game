@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class GameDictionary {
-    private static final int WORD_LENGTH = 5;
-    private static final int MIN_WORDS = 50;
+    public static final int WORD_LENGTH = 5;
+    public static final int MIN_WORDS = 50;
 
     private final List<String> dictionary;
 

@@ -3,18 +3,14 @@ package academy.fiveletters.mandatory.mr1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import academy.fiveletters.dictionary.GameDictionary;
+import academy.fiveletters.service.GameService;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashSet;
-import java.util.Set;
-
-import academy.fiveletters.dictionary.GameDictionary;
-import academy.fiveletters.service.GameService;
-
-/**
- * Обязательные тесты: одинаковый seed обязан давать одинаковое загаданное слово.
- */
+/** Обязательные тесты: одинаковый seed обязан давать одинаковое загаданное слово. */
 @DisplayName("MR1. Воспроизводимость по seed")
 class SeedTest {
     private static final int TEST_MAX_NUM = 2;
@@ -48,8 +44,7 @@ class SeedTest {
         }
 
         assertTrue(
-            (int) (words.size() * 100.0 / SEED_QUANTITY) > MIN_DIFFERENT_PERCENTAGE,
-            "Разных слов: " + words.size() + " из " + SEED_QUANTITY
-        );
+                (int) (words.size() * 100.0 / SEED_QUANTITY) > MIN_DIFFERENT_PERCENTAGE,
+                "Разных слов: " + words.size() + " из " + SEED_QUANTITY);
     }
 }

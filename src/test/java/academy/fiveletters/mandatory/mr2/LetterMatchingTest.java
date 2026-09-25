@@ -1,40 +1,53 @@
 package academy.fiveletters.mandatory.mr2;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Disabled;
+import academy.fiveletters.model.GameSession;
+import academy.fiveletters.model.GameStatus;
+import academy.fiveletters.model.GuessResult;
+import academy.fiveletters.service.GameService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** Обязательные тесты: раскраска букв. */
 @DisplayName("MR2. Проверка букв")
 class LetterMatchingTest {
+    private static final int TEST_MAX_ATTEMPTS = 6;
+
+    private final GameService service = new GameService();
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Базовый случай: загадано \"озеро\", ввод \"арбуз\" -> ❌🟡❌❌🟡")
     void basicCase() {
-        fail("Тест не реализован");
+        GameSession session = new GameSession("озеро", TEST_MAX_ATTEMPTS);
+        GuessResult result = service.applyGuess(session, "арбуз");
+
+        assertEquals("❌🟡❌❌🟡", result.getMarkString());
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Полное совпадение: загадано \"озеро\", ввод \"озеро\" -> ✅✅✅✅✅")
     void exactMatch() {
-        fail("Тест не реализован");
+        GameSession session = new GameSession("озеро", TEST_MAX_ATTEMPTS);
+        GuessResult result = service.applyGuess(session, "озеро");
+
+        assertEquals("✅✅✅✅✅", result.getMarkString());
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Повторяющиеся буквы: загадано \"сорок\", ввод \"оооом\" -> ❌✅❌✅❌")
     void repeatedLettersAreNotDoubleCounted() {
-        fail("Тест не реализован");
+        GuessResult result = new GuessResult("оооом", service.letterMarker("сорок", "оооом"), GameStatus.IN_PROGRESS);
+
+        assertEquals("❌✅❌✅❌", result.getMarkString());
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Ни одна буква не подошла: все позиции ❌")
     void noMatchingLetters() {
-        fail("Тест не реализован");
+        GameSession session = new GameSession("озеро", TEST_MAX_ATTEMPTS);
+        GuessResult result = service.applyGuess(session, "табак");
+
+        assertEquals("❌❌❌❌❌", result.getMarkString());
     }
 }

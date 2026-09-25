@@ -22,6 +22,17 @@ public class GameSession {
         this.status = GameStatus.IN_PROGRESS;
     }
 
+    public void makeAttempt(String guess, boolean solved) {
+        attemptsHistory.add(guess);
+        attemptsUsed++;
+
+        if (solved) {
+            status = GameStatus.WIN;
+        } else if (attemptsUsed >= maxAttempts) {
+            status = GameStatus.LOSE;
+        }
+    }
+
     public String getAnswer() {
         return answer;
     }
