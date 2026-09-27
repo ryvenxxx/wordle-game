@@ -33,7 +33,7 @@ public class GameConsole {
         if (arguments.seedMode()) {
             session = service.startGame(dictionary, GameSession.DEFAULT_MAX_ATTEMPTS, arguments.requireSeed());
             gameCore(sc, session);
-        } else {
+        } else if (arguments.answerIsPresent() && arguments.guessIsPresent()) {
             session = new GameSession(arguments.requireAnswer(), GameSession.DEFAULT_MAX_ATTEMPTS);
             try {
                 var guessResult = service.applyGuess(session, arguments.requireGuess());
@@ -41,7 +41,12 @@ public class GameConsole {
             } catch (IllegalArgumentException | IllegalStateException e) {
                 System.out.println(e.getMessage());
             }
+        } else if (arguments.answerIsPresent()) {
+            session = new GameSession(arguments.requireAnswer(), GameSession.DEFAULT_MAX_ATTEMPTS);
+            gameCore(sc, session);
         }
+        System.out.println();
+        showMenu(sc);
         return 0;
     }
 
@@ -82,12 +87,14 @@ public class GameConsole {
         System.out.println("Слово загадано! Можешь попытаться угадать, написав своё слово \uD83D\uDC47");
         gameCore(sc, session);
         System.out.println("\nSeed игры: " + seed + "\n");
+        System.out.println("\nВведите ENTER для вызова в меню\n");
     }
 
     public void gameCore(Scanner sc, GameSession session) {
         while (session.getStatus() == GameStatus.IN_PROGRESS) {
             System.out.println("Если хотите выйти нажмите 'q'");
-            System.out.print("Попытка: " + session.getAttemptsUsed() + 1);
+            System.out.print("Попытка: " + (session.getAttemptsUsed() + 1) + "\n");
+
             String guess = sc.nextLine();
             if (guess.strip().equalsIgnoreCase("q")) {
                 return;

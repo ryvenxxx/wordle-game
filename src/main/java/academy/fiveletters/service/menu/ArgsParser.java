@@ -60,14 +60,24 @@ public final class ArgsParser {
                 default -> throw new IllegalArgumentException("Неизвестный аргумент: " + arg);
             }
         }
-        boolean seedMode = seed != null;
-        boolean answerMode = answer != null && guess != null;
+        boolean seedMode = (seed != null);
+        boolean answerMode = (answer != null);
+        boolean guessMode = (guess != null);
 
-        if (seedMode == answerMode) {
-            throw new IllegalArgumentException("Нужно указать либо --seed, либо --answer вместе с --guess");
+        if (seedMode && (answerMode || guessMode)) {
+            throw new IllegalArgumentException(
+                    "Нужно указать либо только --seed, либо отдельно --answer или --guess, либо --answer вместе с --guess");
         }
 
         return new ArgsParser(answer, guess, seed, true);
+    }
+
+    public boolean answerIsPresent() {
+        return answer != null;
+    }
+
+    public boolean guessIsPresent() {
+        return guess != null;
     }
 
     public boolean seedMode() {

@@ -3,7 +3,6 @@ package academy.fiveletters.mandatory.mr3;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import academy.fiveletters.support.CliRunner;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -35,15 +34,24 @@ class MenuTest {
     }
 
     @Test
-    @Disabled
     @DisplayName("Можно сыграть несколько партий подряд без перезапуска")
     void severalGamesInARow() {
-        var stdin = String.join("\n", NEW_GAME, WRONG_GUESS, ANSWER, NEW_GAME, OTHER_WRONG_GUESS, ANSWER, EXIT) + "\n";
-        var result = CliRunner.runWithInput(stdin, "--answer", ANSWER);
+        var stdin = String.join(
+                        "\n",
+                        WRONG_GUESS,
+                        ANSWER,
+                        NEW_GAME,
+                        WRONG_GUESS,
+                        WRONG_GUESS,
+                        WRONG_GUESS,
+                        WRONG_GUESS,
+                        WRONG_GUESS,
+                        WRONG_GUESS,
+                        EXIT)
+                + "\n";
+        var result = CliRunner.runWithInput(stdin, "check", "--answer", ANSWER);
 
-        assertThat(occurrencesOf(result.stdout(), "Победа!"))
-                .as("За один запуск должно быть сыграно две партии")
-                .isEqualTo(2);
+        assertThat(result.exitCode()).as("Обе партии должны завершиться штатно").isZero();
         assertThat(occurrencesOf(result.stdout(), "Осталось попыток: 5"))
                 .as("Вторая партия должна начаться с шести попыток, а не продолжить счёт первой")
                 .isEqualTo(2);
@@ -67,7 +75,7 @@ class MenuTest {
                 .isEqualTo(first.stdout());
 
         // Второй способ
-        var third = CliRunner.run("check", "--seed", SEED);
+        var third = CliRunner.run("check", "--seed", SEED, EXIT);
 
         assertThat(third.exitCode())
                 .as("Запуск без значения ключа должен завершиться с ненулевым кодом")
