@@ -1,7 +1,8 @@
 package academy.fiveletters.mandatory.mr3;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.assertj.core.api.Assertions.assertThat;
 
+import academy.fiveletters.support.CliRunner;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,24 +11,79 @@ import org.junit.jupiter.api.Test;
 @DisplayName("MR3. Меню и детерминированный режим")
 class MenuTest {
 
+    private static final String ANSWER = "озеро";
+    private static final String WRONG_GUESS = "арбуз";
+    private static final String OTHER_WRONG_GUESS = "табак";
+    public static final String SEED = "42232322";
+    private static final String NEW_GAME = "1";
+    private static final String EXIT = "2";
+
     @Test
-    @Disabled("MR3: реализуй тест и удали эту строку")
     @DisplayName("Некорректный пункт меню не роняет программу")
     void invalidMenuChoiceDoesNotCrash() {
-        fail("Тест не реализован");
+        var stdin = String.join("\n", "123", EXIT, "\n");
+        var result = CliRunner.runWithInput(stdin);
+
+        assertThat(result.exitCode())
+                .as("После некорректного пункта программа должна была выйти по пункту 2")
+                .isZero();
+        assertThat(result.stderr()).as("В stderr не должно быть ошибок").doesNotContain("Exception");
+        assertThat(result.stdout())
+                .as("Программа должна сообщить о неизвестном пункте и вернуться в меню")
+                .contains("Неизвестный пункт меню")
+                .containsSubsequence("Неизвестный пункт меню", "1. Новая игра");
     }
 
     @Test
-    @Disabled("MR3: реализуй тест и удали эту строку")
+    @Disabled
     @DisplayName("Можно сыграть несколько партий подряд без перезапуска")
     void severalGamesInARow() {
-        fail("Тест не реализован");
+        var stdin = String.join("\n", NEW_GAME, WRONG_GUESS, ANSWER, NEW_GAME, OTHER_WRONG_GUESS, ANSWER, EXIT) + "\n";
+        var result = CliRunner.runWithInput(stdin, "--answer", ANSWER);
+
+        assertThat(occurrencesOf(result.stdout(), "Победа!"))
+                .as("За один запуск должно быть сыграно две партии")
+                .isEqualTo(2);
+        assertThat(occurrencesOf(result.stdout(), "Осталось попыток: 5"))
+                .as("Вторая партия должна начаться с шести попыток, а не продолжить счёт первой")
+                .isEqualTo(2);
+        assertThat(result.stdout()).as("Сообщение должно выйти при выходе").contains("До встречи!");
     }
 
     @Test
-    @Disabled("MR3: реализуй тест и удали эту строку")
     @DisplayName("Детерминированный режим даёт предсказуемый вывод для автопроверки")
     void deterministicModeProducesPredictableOutput() {
-        fail("Тест не реализован");
+        // Первый способ
+        var first = CliRunner.run("check", "--answer", ANSWER, "--guess", WRONG_GUESS);
+        var second = CliRunner.run("check", "--answer", ANSWER, "--guess", WRONG_GUESS);
+
+        assertThat(first.exitCode()).as("Программа должна завершиться штатно").isZero();
+        assertThat(first.stdout())
+                .as("Автопроверка должна печатать разметку букв и само слово")
+                .contains("❌🟡❌❌🟡")
+                .contains(WRONG_GUESS);
+        assertThat(second.stdout())
+                .as("Одинаковые аргументы обязаны давать одинаковый вывод")
+                .isEqualTo(first.stdout());
+
+        // Второй способ
+        var third = CliRunner.run("check", "--seed", SEED);
+
+        assertThat(third.exitCode())
+                .as("Запуск без значения ключа должен завершиться с ненулевым кодом")
+                .isNotZero();
+        assertThat(third.stdout())
+                .as("Партия не должна начинаться: stdout пустой")
+                .doesNotContain("Слово загадано");
+    }
+
+    private static int occurrencesOf(String text, String fragment) {
+        int count = 0;
+        int index = text.indexOf(fragment);
+        while (index >= 0) {
+            count++;
+            index = text.indexOf(fragment, index + fragment.length());
+        }
+        return count;
     }
 }

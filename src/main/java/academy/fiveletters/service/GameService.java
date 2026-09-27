@@ -10,20 +10,14 @@ import java.util.List;
 import java.util.Random;
 
 public class GameService {
-    private GameDictionary dictionary;
-
-    public GameService() {
-        this.dictionary = new GameDictionary();
-    }
 
     public GameSession startGame(GameDictionary dictionary, int maxAttempts, long seed) {
-        this.dictionary = dictionary;
 
         Random random = new Random(seed);
         int randomIdx = random.nextInt(dictionary.size());
         String answer = dictionary.get(randomIdx);
 
-        return new GameSession(answer, maxAttempts);
+        return new GameSession(answer, maxAttempts, dictionary);
     }
 
     public GuessResult applyGuess(GameSession session, String guess) {
@@ -33,7 +27,7 @@ public class GameService {
 
         guess = guess.strip().toLowerCase();
 
-        validateGuess(guess);
+        validateGuess(session, guess);
 
         List<LetterMark> markList = letterMarker(session.getAnswer(), guess);
 
@@ -43,12 +37,11 @@ public class GameService {
     }
 
     public String getStatusMessage(GameSession session) {
-        if (session.getStatus() == GameStatus.LOSE) {
-            return "Вы проиграли! Загаданное слово: " + session.getAnswer();
-        } else if (session.getStatus() == GameStatus.WIN) {
-            return "Победа!! Загаданное слово:" + session.getAnswer();
-        }
-        return "Игра в процессе.";
+        return switch (session.getStatus()) {
+            case LOSE -> "Неудача. Загаданное слово: " + session.getAnswer();
+            case WIN -> "Победа! Слово угадано за " + session.getAttemptsUsed() + " попытки";
+            case IN_PROGRESS -> "Осталось попыток: " + (session.getMaxAttempts() - session.getAttemptsUsed());
+        };
     }
 
     public List<LetterMark> letterMarker(String answer, String guess) {
@@ -80,7 +73,7 @@ public class GameService {
         return marks;
     }
 
-    public void validateGuess(String guess) {
+    private void validateGuess(GameSession session, String guess) {
         if (guess.length() != GameDictionary.WORD_LENGTH) {
             throw new IllegalArgumentException(
                     "Слово должно состоять ровно из " + GameDictionary.WORD_LENGTH + " букв");
@@ -90,7 +83,7 @@ public class GameService {
             throw new IllegalArgumentException("Слово должно содержать только буквы");
         }
 
-        if (!dictionary.getList().contains(guess)) {
+        if (!session.getDictionary().contains(guess)) {
             throw new IllegalArgumentException("Такого слова нет в словаре");
         }
     }

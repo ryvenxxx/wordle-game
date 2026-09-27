@@ -54,6 +54,10 @@ public final class GameDictionary {
         return List.copyOf(dict);
     }
 
+    public boolean contains(String word) {
+        return dictionary.contains(word);
+    }
+
     public String get(int idx) {
         return dictionary.get(idx);
     }
