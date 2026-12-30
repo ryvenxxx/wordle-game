@@ -52,17 +52,20 @@ public class GameConsole {
 
     private int runNormal(Scanner sc) {
         System.out.println("Добро пожаловать в игру «5 БУКВ»! Угадай слово из " + GameDictionary.WORD_LENGTH
-                + " букв за " + GameSession.DEFAULT_MAX_ATTEMPTS + " попыток. Нажмите 'ENTER' для входа.");
+                + " букв за " + GameSession.DEFAULT_MAX_ATTEMPTS + " попыток.");
         System.out.println();
         showMenu(sc);
         return 0;
     }
 
     public void showMenu(Scanner sc) {
-        while (sc.hasNextLine()) {
+        while (true) {
             System.out.println("1. Новая игра");
             System.out.println("2. Выход");
             System.out.print(CHOICE_PROMPT);
+            if (!sc.hasNextLine()) {
+                return;
+            }
             String command = sc.nextLine();
             System.out.println();
 
@@ -87,7 +90,6 @@ public class GameConsole {
         System.out.println("Слово загадано! Можешь попытаться угадать, написав своё слово \uD83D\uDC47");
         gameCore(sc, session);
         System.out.println("\nSeed игры: " + seed + "\n");
-        System.out.println("\nВведите ENTER для вызова в меню\n");
     }
 
     public void gameCore(Scanner sc, GameSession session) {
@@ -95,6 +97,9 @@ public class GameConsole {
             System.out.println("Если хотите выйти нажмите 'q'");
             System.out.print("Попытка: " + (session.getAttemptsUsed() + 1) + "\n");
 
+            if (!sc.hasNextLine()) {
+                return;
+            }
             String guess = sc.nextLine();
             if (guess.strip().equalsIgnoreCase("q")) {
                 return;

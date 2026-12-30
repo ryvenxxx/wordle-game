@@ -1,18 +1,16 @@
-package academy.fiveletters.mandatory.mr2;
+package academy.fiveletters.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
 
 import academy.fiveletters.dictionary.GameDictionary;
 import academy.fiveletters.model.GameSession;
-import academy.fiveletters.service.GameService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-/** Обязательные тесты: валидация ввода. */
-@DisplayName("MR2. Валидация ввода")
+@DisplayName("Валидация ввода")
 class GuessValidationTest {
     private static final int TEST_MAX_ATTEMPTS = 6;
 

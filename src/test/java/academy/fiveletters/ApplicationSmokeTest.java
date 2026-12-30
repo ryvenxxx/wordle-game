@@ -12,9 +12,9 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Проверка окружения. Если эти тесты упали — дело в настройке, а не в задании, см. README. */
-@DisplayName("Проверка окружения")
-class TemplateSmokeTest {
+/** Проверяет запуск приложения и словарь из ресурсов. */
+@DisplayName("Запуск и ресурсы игры")
+class ApplicationSmokeTest {
 
     private static final int MINIMUM_DICTIONARY_SIZE = 50;
     private static final int WORD_LENGTH = 5;
@@ -48,7 +48,7 @@ class TemplateSmokeTest {
     }
 
     private static List<String> readDictionary() {
-        var stream = TemplateSmokeTest.class.getResourceAsStream("/dictionary.txt");
+        var stream = ApplicationSmokeTest.class.getResourceAsStream("/dictionary.txt");
         assertThat(stream)
                 .as("Файл src/main/resources/dictionary.txt не найден")
                 .isNotNull();

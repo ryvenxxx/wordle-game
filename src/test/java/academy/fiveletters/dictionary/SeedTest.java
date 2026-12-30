@@ -1,17 +1,15 @@
-package academy.fiveletters.mandatory.mr1;
+package academy.fiveletters.dictionary;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import academy.fiveletters.dictionary.GameDictionary;
 import academy.fiveletters.service.GameService;
 import java.util.HashSet;
 import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Обязательные тесты: одинаковый seed обязан давать одинаковое загаданное слово. */
-@DisplayName("MR1. Воспроизводимость по seed")
+@DisplayName("Воспроизводимость по seed")
 class SeedTest {
     private static final int TEST_MAX_NUM = 2;
     private static final int SEED_QUANTITY = 1000;

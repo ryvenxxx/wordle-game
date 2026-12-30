@@ -1,4 +1,4 @@
-package academy.fiveletters.mandatory.mr3;
+package academy.fiveletters.service.menu;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -6,8 +6,7 @@ import academy.fiveletters.support.CliRunner;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Обязательные тесты: меню и режим автопроверки. */
-@DisplayName("MR3. Меню и детерминированный режим")
+@DisplayName("Меню и детерминированный режим")
 class MenuTest {
 
     private static final String ANSWER = "озеро";
@@ -59,7 +58,7 @@ class MenuTest {
     }
 
     @Test
-    @DisplayName("Детерминированный режим даёт предсказуемый вывод для автопроверки")
+    @DisplayName("Режим проверки показывает результат попытки")
     void deterministicModeProducesPredictableOutput() {
         // Первый способ
         var first = CliRunner.run("check", "--answer", ANSWER, "--guess", WRONG_GUESS);
@@ -67,7 +66,7 @@ class MenuTest {
 
         assertThat(first.exitCode()).as("Программа должна завершиться штатно").isZero();
         assertThat(first.stdout())
-                .as("Автопроверка должна печатать разметку букв и само слово")
+                .as("Режим проверки должен печатать разметку букв и само слово")
                 .contains("❌🟡❌❌🟡")
                 .contains(WRONG_GUESS);
         assertThat(second.stdout())

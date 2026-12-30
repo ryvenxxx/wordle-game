@@ -9,8 +9,7 @@
 
   Если правило мешает в конкретном месте — подави его точечно:
       @SuppressWarnings("checkstyle:MagicNumber")
-  или строкой в suppressions.xml. Отключать правило целиком — только
-  по согласованию с ментором.
+  или строкой в suppressions.xml.
 -->
 <module name="Checker">
     <property name="charset" value="UTF-8"/>

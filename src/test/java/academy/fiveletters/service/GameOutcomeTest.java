@@ -1,4 +1,4 @@
-package academy.fiveletters.mandatory.mr2;
+package academy.fiveletters.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
@@ -7,12 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import academy.fiveletters.dictionary.GameDictionary;
 import academy.fiveletters.model.GameSession;
 import academy.fiveletters.model.GameStatus;
-import academy.fiveletters.service.GameService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Обязательные тесты: завершение партии. */
-@DisplayName("MR2. Победа и поражение")
+@DisplayName("Победа и поражение")
 class GameOutcomeTest {
     private static final int TEST_MAX_ATTEMPTS = 6;
     private static final int TEST_ANSWER_IDX = 0;

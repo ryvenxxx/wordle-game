@@ -1,10 +1,9 @@
-package academy.fiveletters.mandatory.mr1;
+package academy.fiveletters.dictionary;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import academy.fiveletters.dictionary.GameDictionary;
 import academy.fiveletters.service.GameService;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -12,8 +11,7 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Обязательные тесты: словарь. */
-@DisplayName("MR1. Словарь")
+@DisplayName("Словарь")
 class DictionaryTest {
     private static final int TEST_MAX_NUM = 2;
     private static final long TEST_SEED = 3L;

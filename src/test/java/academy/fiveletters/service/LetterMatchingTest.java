@@ -1,16 +1,14 @@
-package academy.fiveletters.mandatory.mr2;
+package academy.fiveletters.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import academy.fiveletters.model.GameSession;
 import academy.fiveletters.model.GameStatus;
 import academy.fiveletters.model.GuessResult;
-import academy.fiveletters.service.GameService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Обязательные тесты: раскраска букв. */
-@DisplayName("MR2. Проверка букв")
+@DisplayName("Проверка букв")
 class LetterMatchingTest {
     private static final int TEST_MAX_ATTEMPTS = 6;
 

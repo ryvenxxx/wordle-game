@@ -63,7 +63,7 @@ dependencies {
     // testImplementation(libs.bundles.mockito)
 }
 
-// Проверки Error Prone. Список повторяет соглашения внутренних Gradle-плагинов банка.
+// Проверки Error Prone.
 val errorProneErrors = listOf(
     "MissingOverride", "BadImport", "MissingCasesInEnumSwitch", "FutureReturnValueIgnored",
     "ReturnValueIgnored", "EqualsIncompatibleType", "FormatStringAnnotation", "ImmutableEnumChecker",
@@ -130,9 +130,6 @@ tasks.test {
                 "\nТесты: ${result.testCount} всего, ${result.successfulTestCount} прошло, " +
                     "${result.failedTestCount} упало, ${result.skippedTestCount} пропущено."
             )
-            if (result.skippedTestCount > 0) {
-                logger.lifecycle("Пропущенные — обязательные тесты с @Disabled. См. TASK.md\n")
-            }
         }
     })
 
@@ -179,7 +176,6 @@ tasks.jacocoTestReport {
     }
 }
 
-// Строку с процентом покрытия вылавливает регулярка в .gitlab-ci.yml.
 tasks.register("printCoverage") {
     dependsOn(tasks.jacocoTestReport)
     val csvReport = layout.buildDirectory.file("reports/jacoco/test/jacocoTestReport.csv")
